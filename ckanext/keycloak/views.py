@@ -42,15 +42,21 @@ def _log_user_into_ckan(resp):
 
     log.info(u'User {0}<{1}> logged in successfully'.format(g.user_obj.name, g.user_obj.email))
 
+
 def sso():
     log.info("SSO Login")
+
+    came_from = tk.request.args.get('came_from', '') # an argument passed in the template
+    log.info(f"Original page for request: '{came_from}'")
+
     auth_url = None
     try:
-        auth_url = client.get_auth_url(redirect_uri=redirect_uri)
+        auth_url = client.get_auth_url(redirect_uri=redirect_uri, state=came_from)
     except Exception as e:
         log.error("Error getting auth url: {}".format(e))
         return tk.abort(500, "Error getting auth url: {}".format(e))
     return tk.redirect_to(auth_url)
+
 
 def sso_login():
     data = tk.request.args
@@ -70,16 +76,20 @@ def sso_login():
         context = {"model": model, "session": model.Session}
         g.user_obj = helpers.process_user(user_dict)
         g.user = g.user_obj.name
-        context['user'] = g.user
-        context['auth_user_obj'] = g.user_obj
+        # context['user'] = g.user
+        # context['auth_user_obj'] = g.user_obj
 
-        response = tk.redirect_to(tk.url_for('user.me', context))
+        came_from = data.get('state', '')
+        redirect_url = came_from if (came_from and came_from.startswith('/')) else '/'
+
+        response = tk.redirect_to(redirect_url)
 
         _log_user_into_ckan(response)
         log.info("Logged in success")
         return response
     else:
         return tk.redirect_to(tk.url_for('user.login'))
+
 
 def reset_password():
     email = tk.request.form.get('user', None)
