@@ -46,7 +46,7 @@ def _log_user_into_ckan(resp):
 def sso():
     log.info("SSO Login")
 
-    came_from = toolkit.request.args.get('came_from', '') # an argument passed in the template
+    came_from = tk.request.args.get('came_from', '') # an argument passed in the template
     log.info(f"Original page for request: '{came_from}'")
 
     auth_url = None
