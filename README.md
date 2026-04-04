@@ -1,8 +1,12 @@
 [![Tests](https://github.com/keitaroinc/ckanext-keycloak/workflows/Tests/badge.svg?style=flat)](https://github.com/keitaroinc/ckanext-keycloak/actions/workflows/test.yml)
 
-# ckanext-keycloak
+# ckanext-keycloak fork
 
-ckanext-keycloak is an extension for CKAN, that adds Single Sign On options for CKAN portals. It enables the users to authenticate with [Keycloack](https://www.keycloak.org/) instead of creating a new user account on CKAN.
+This is a fork of the well-known ckanext-keycloak extension for CKAN, that adds Single Sign On options for CKAN portals, which enables the users to authenticate with [Keycloack](https://www.keycloak.org/) instead of creating a new user account on CKAN. The original code base is here: https://github.com/keitaroinc/ckanext-keycloak
+
+I created this fork in order to experiment with state option to make it possible for the user to return to the original page after the authentication. 
+
+---
 
 ## Requirements
 
@@ -45,7 +49,7 @@ To install ckanext-keycloak:
 
 2. Clone the source and install it on the virtualenv
     ```
-    git clone https://github.com/kitaroinc/ckanext-keycloak.git
+    git clone git@github.com:ansakoy/ckanext-keycloak.git
     cd ckanext-keycloak
     pip install -e .
 	pip install -r requirements.txt
