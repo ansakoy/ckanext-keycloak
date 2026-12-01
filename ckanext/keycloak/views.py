@@ -4,7 +4,7 @@ from ckan.plugins import toolkit as tk
 import ckan.lib.helpers as h
 import ckan.model as model
 from ckan.common import g
-from ckan.views.user import set_repoze_user, RequestResetView
+from ckan.views.user import RequestResetView
 from ckanext.keycloak.keycloak import KeycloakClient
 import ckanext.keycloak.helpers as helpers
 from os import environ
@@ -32,7 +32,10 @@ def _log_user_into_ckan(resp):
     if tk.check_ckan_version(min_version="2.10"):
         from ckan.common import login_user
         login_user(g.user_obj)
+        log.info(u'User {0}<{1}> logged in successfully'.format(g.user_obj.name, g.user_obj.email))
         return
+
+    from ckan.views.user import set_repoze_user  # только для CKAN < 2.10
 
     if tk.check_ckan_version(min_version="2.9.6"):
         user_id = "{},1".format(g.user_obj.id)
